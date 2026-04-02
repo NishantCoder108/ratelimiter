@@ -5,7 +5,7 @@ const url =
 
 async function rate() {
   try {
-    for (let i = 0; i < 5000; i++) {
+    for (let i = 0; i < 10000; i++) {
       let data_res = await axios.get(url);
       const data = await data_res.data;
       // console.log("Data", data);
@@ -28,10 +28,10 @@ async function rate() {
   } catch (error: any) {
     console.log("Error : ", error);
 
-    if (error.code === "ECONNRESET") {
+    if (error.code === "ECONNRESET" || error.status === 504) {
       // If you want to just wait 5 seconds before continuing (but NOT call rate() inside setTimeout), you need to use an async delay.
       // In top-level await or inside an async function you can do:
-      await new Promise((resolve) => setTimeout(resolve, 5000));
+      await new Promise((resolve) => setTimeout(resolve, 60000));
       rate();
     }
   }
